@@ -5,36 +5,7 @@ import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
 import { Calendar, ArrowRight, BookOpen } from "lucide-react";
 import Link from "next/link";
-
-const news = [
-    {
-        id: 1,
-        title: "LBASSUR annonce son expansion en Afrique de l'Ouest",
-        category: "Entreprise",
-        date: "12 Mai 2026",
-        excerpt: "Dans le cadre de sa vision de devenir le leader africain du courtage, LBASSUR ouvre deux nouveaux bureaux stratégiques.",
-        image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop",
-        readTime: "3 min"
-    },
-    {
-        id: 2,
-        title: "L'importance de l'audit des contrats d'assurance",
-        category: "Expertise",
-        date: "05 Mai 2026",
-        excerpt: "Découvrez pourquoi une revue annuelle de vos engagements contractuels peut sauver votre entreprise en cas de sinistre inattendu.",
-        image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070&auto=format&fit=crop",
-        readTime: "5 min"
-    },
-    {
-        id: 3,
-        title: "Nouvelle solution Santé Autofinancement pour les PME",
-        category: "Produits",
-        date: "28 Avril 2026",
-        excerpt: "Nous lançons une nouvelle offre permettant aux entreprises de gérer un budget prévisionnel santé ajusté aux dépenses réelles.",
-        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop",
-        readTime: "4 min"
-    }
-];
+import { ACTUALITES } from "@/lib/actualites";
 
 export default function NewsPage() {
     return (
@@ -68,9 +39,9 @@ export default function NewsPage() {
             <section className="py-20 px-6 relative z-10">
                 <div className="container mx-auto max-w-7xl">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {news.map((item, idx) => (
+                        {ACTUALITES.map((item, idx) => (
                             <motion.article 
-                                key={item.id}
+                                key={item.slug}
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.5, delay: idx * 0.1 }}
@@ -101,7 +72,7 @@ export default function NewsPage() {
                                     <p className="text-gray-400 font-light leading-relaxed mb-8 flex-1">
                                         {item.excerpt}
                                     </p>
-                                    <Link href="#" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white hover:text-blue-400 transition-colors w-fit">
+                                    <Link href={`/actualites/${item.slug}`} className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white hover:text-blue-400 transition-colors w-fit">
                                         Lire l'article <ArrowRight size={16} />
                                     </Link>
                                 </div>

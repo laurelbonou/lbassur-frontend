@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, useCallback, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -70,20 +70,57 @@ function identiteSouscripteur(data: Record<string, unknown>) {
 // ── Main Page ────────────────────────────────────────────────────────────────
 
 export default function SouscriptionPage() {
-  return (
-    <Suspense fallback={
-      <main className="bg-black min-h-screen text-white flex items-center justify-center">
-        <div className="w-12 h-12 border-2 border-white/20 border-t-white rounded-full animate-spin" />
-      </main>
-    }>
-      <SouscriptionContent />
-    </Suspense>
-  );
+  return <SouscriptionContent />;
+}
+
+function SouscriptionQuerySync({
+  onResolved,
+  onUnresolved,
+  onSelectedOffer,
+}: {
+  onResolved: (config: InsuranceFormConfig) => void;
+  onUnresolved: (type: string) => void;
+  onSelectedOffer: (offer: {
+    id: string;
+    insurer: string;
+    price: number;
+    guarantees: string;
+    type: string;
+  }) => void;
+}) {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const offerId = searchParams.get("offerId");
+    const type = searchParams.get("type");
+    const insurer = searchParams.get("insurer");
+    const price = searchParams.get("price");
+    const guarantees = searchParams.get("guarantees");
+
+    if (type) {
+      const config = getFormConfigByInsuranceType(type);
+      if (config && config.available) {
+        onResolved(config);
+      } else {
+        onUnresolved(type);
+      }
+    }
+
+    if (offerId && insurer && price) {
+      onSelectedOffer({
+        id: offerId,
+        insurer: decodeURIComponent(insurer),
+        price: parseInt(price, 10) || 0,
+        guarantees: guarantees ? decodeURIComponent(guarantees) : "",
+        type: type ? decodeURIComponent(type) : "",
+      });
+    }
+  }, [searchParams, onResolved, onUnresolved, onSelectedOffer]);
+
+  return null;
 }
 
 function SouscriptionContent() {
-  const searchParams = useSearchParams();
-
   // State
   const [currentStep, setCurrentStep] = useState(0);
   const [selectedConfig, setSelectedConfig] = useState<InsuranceFormConfig | null>(null);
@@ -104,35 +141,22 @@ function SouscriptionContent() {
 
   const fichesParAudience = getFormsByAudience();
 
-  // Initialize from URL params
-  useEffect(() => {
-    const offerId = searchParams.get("offerId");
-    const type = searchParams.get("type");
-    const insurer = searchParams.get("insurer");
-    const price = searchParams.get("price");
-    const guarantees = searchParams.get("guarantees");
+  const handleResolvedType = useCallback((config: InsuranceFormConfig) => {
+    setSelectedConfig(config);
+    setCurrentStep(1);
+    setTypeNonResolu(null);
+  }, []);
 
-    if (type) {
-      const config = getFormConfigByInsuranceType(type);
-      if (config && config.available) {
-        setSelectedConfig(config);
-        setCurrentStep(1); // Skip type selection
-        setTypeNonResolu(null);
-      } else {
-        setTypeNonResolu(type);
-      }
-    }
+  const handleUnresolvedType = useCallback((type: string) => {
+    setTypeNonResolu(type);
+  }, []);
 
-    if (offerId && insurer && price) {
-      setSelectedOffer({
-        id: offerId,
-        insurer: decodeURIComponent(insurer),
-        price: parseInt(price, 10) || 0,
-        guarantees: guarantees ? decodeURIComponent(guarantees) : "",
-        type: type ? decodeURIComponent(type) : "",
-      });
-    }
-  }, [searchParams]);
+  const handleSelectedOffer = useCallback(
+    (offer: { id: string; insurer: string; price: number; guarantees: string; type: string }) => {
+      setSelectedOffer(offer);
+    },
+    [],
+  );
 
   // Navigation
   const goToStep = (step: number) => setCurrentStep(step);
@@ -242,6 +266,13 @@ function SouscriptionContent() {
   return (
     <FeexPayProvider>
     <main className="bg-black min-h-screen text-white relative">
+      <Suspense fallback={null}>
+        <SouscriptionQuerySync
+          onResolved={handleResolvedType}
+          onUnresolved={handleUnresolvedType}
+          onSelectedOffer={handleSelectedOffer}
+        />
+      </Suspense>
       <Navbar />
 
       <div className="pt-32 pb-24 container mx-auto px-6 max-w-4xl relative z-10">

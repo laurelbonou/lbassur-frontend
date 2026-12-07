@@ -3,27 +3,14 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { ACTUALITES } from "@/lib/actualites";
 
-const articles = [
-    {
-        date: "12 Juin 2026",
-        category: "Innovation",
-        title: "Comment la digitalisation transforme l'assurance santé au Bénin.",
-        href: "/actualites/digitalisation-sante"
-    },
-    {
-        date: "28 Mai 2026",
-        category: "Entreprises",
-        title: "Les 3 garanties indispensables face aux nouveaux risques en 2026.",
-        href: "/actualites/garanties-entreprises"
-    },
-    {
-        date: "10 Mai 2026",
-        category: "Distinction",
-        title: "LBASSUR élu courtier de l'année pour la 3ème fois consécutive.",
-        href: "/actualites/courtier-annee"
-    }
-];
+const articles = ACTUALITES.map((article) => ({
+    date: article.date,
+    category: article.category,
+    title: article.title,
+    href: `/actualites/${article.slug}`,
+}));
 
 export default function ActualitesSection() {
     return (

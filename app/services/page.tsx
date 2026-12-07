@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { motion, AnimatePresence } from "framer-motion";
@@ -121,6 +122,15 @@ export default function ServicesPage() {
                                 ))}
                             </motion.div>
                         </AnimatePresence>
+                    </div>
+
+                    <div className="mt-16 pt-12 border-t border-black/10 flex flex-wrap justify-center gap-4">
+                        <Link href="/simulation" className="bg-black text-white px-8 py-4 text-xs font-bold uppercase tracking-widest rounded-md hover:bg-zinc-800 transition-colors">
+                            Simuler mon tarif
+                        </Link>
+                        <Link href="/souscription" className="border border-black/20 text-black px-8 py-4 text-xs font-bold uppercase tracking-widest rounded-md hover:border-black transition-colors">
+                            Souscrire en ligne
+                        </Link>
                     </div>
                 </div>
             </section>

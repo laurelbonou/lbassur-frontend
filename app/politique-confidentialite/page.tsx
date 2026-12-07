@@ -57,7 +57,7 @@ export default function PolitiqueConfidentialite() {
                         <h2 className="text-xl font-bold text-white uppercase tracking-wider mb-4">Vos Droits</h2>
                         <p>
                             Conformément à la réglementation, vous disposez d'un droit d'accès, de rectification et d'opposition au traitement de vos données personnelles.
-                            Pour exercer ce droit, contactez-nous à l'adresse suivante : <strong>contact@lbassur.com</strong>.
+                            Pour exercer ce droit, contactez-nous à l'adresse suivante : <strong>contact@lbassur.bj</strong>.
                         </p>
                     </section>
                 </div>

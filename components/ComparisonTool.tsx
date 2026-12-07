@@ -458,7 +458,7 @@ export default function ComparisonTool() {
                                 Profitez d'une expérience 100% repensée pour simplifier votre accès aux soins au Bénin.
                             </p>
                             <a 
-                                href="https://itoju.lbassur.bj" 
+                                href="https://itoju.bj/" 
                                 target="_blank" 
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-3 bg-white text-black px-10 py-5 text-[11px] font-black uppercase tracking-[0.3em] hover:bg-gray-200 hover:scale-105 transition-all shadow-[0_0_40px_rgba(255,255,255,0.15)] relative z-10"

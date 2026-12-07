@@ -45,7 +45,7 @@ export default function ItojuPromo() {
               </div>
 
               <a 
-                href="https://lb-assurmaladie-staticwebsite.vercel.app/" 
+                href="https://itoju.bj/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-white text-black px-8 py-3 text-[13px] font-semibold rounded-md hover:bg-gray-200 active:scale-[0.97] transition-all duration-200"

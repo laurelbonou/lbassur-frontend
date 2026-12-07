@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, HeartPulse, Car, Home, Building2, Users2, BriefcaseBusiness, Anchor, GraduationCap, CheckCircle2 } from "lucide-react";
 
@@ -210,11 +211,14 @@ export default function OffresTabSection() {
                                                         </div>
                                                     ))}
                                                     
-                                                    <div className="mt-8">
-                                                        <a href="/simulation" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black text-sm font-bold rounded-full hover:bg-gray-200 transition-colors">
+                                                    <div className="mt-8 flex flex-wrap gap-3">
+                                                        <Link href="/simulation" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black text-sm font-bold rounded-full hover:bg-gray-200 transition-colors">
                                                             Simuler mon tarif
                                                             <ArrowRight size={16} />
-                                                        </a>
+                                                        </Link>
+                                                        <Link href="/services" className="inline-flex items-center gap-2 px-6 py-3 border border-white/30 text-white text-sm font-semibold rounded-full hover:bg-white/10 transition-colors">
+                                                            Tous nos services
+                                                        </Link>
                                                     </div>
                                                 </motion.div>
                                             )}

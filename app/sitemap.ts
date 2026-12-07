@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { ACTUALITES } from '@/lib/actualites';
 
 const baseUrl = 'https://www.lbassur.bj';
 
@@ -46,7 +47,7 @@ async function offresEmploi(): Promise<MetadataRoute.Sitemap> {
  * bougé, apprend à Google à ignorer ce champ. À avancer à la main quand le
  * contenu change réellement.
  */
-const LAST_REVIEW = new Date('2026-11-09');
+const LAST_REVIEW = new Date('2026-12-07');
 
 /**
  * Seules les URL publiques renvoyant un 200 et se déclarant elles-mêmes
@@ -65,7 +66,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ['/a-propos', 'monthly', 0.6],
     ['/education', 'monthly', 0.6],
     ['/carrieres', 'daily', 0.7],
-    ['/carrieres/suivi', 'yearly', 0.3],
     ['/mentions-legales', 'yearly', 0.3],
     ['/politique-confidentialite', 'yearly', 0.3],
   ];
@@ -77,5 +77,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority,
   }));
 
-  return [...fixes, ...(await offresEmploi())];
+  const articles: MetadataRoute.Sitemap = ACTUALITES.map((article) => ({
+    url: `${baseUrl}/actualites/${article.slug}`,
+    lastModified: new Date(article.publishedAt),
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }));
+
+  return [...fixes, ...articles, ...(await offresEmploi())];
 }

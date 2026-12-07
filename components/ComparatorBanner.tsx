@@ -42,7 +42,7 @@ export default function ComparatorBanner() {
                         className="shrink-0"
                     >
                         <Link 
-                            href="/comparateur" 
+                            href="/compare" 
                             className="group relative inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-black font-semibold rounded-full overflow-hidden transition-all hover:scale-105"
                         >
                             <span className="relative z-10">Comparer maintenant</span>

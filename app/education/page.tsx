@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { BookOpen, Search } from "lucide-react";
@@ -44,9 +45,9 @@ export default function EducationPage() {
                     <div className="relative z-10">
                         <h2 className="text-3xl font-bold font-oswald uppercase mb-6 text-white">Besoin d'un conseil personnalisé ?</h2>
                         <p className="text-gray-400 mb-8 max-w-xl mx-auto font-light">Nos experts sont là pour vous guider à travers les clauses complexes de vos contrats.</p>
-                        <a href="/#booking" className="inline-block border border-white px-8 py-4 uppercase font-bold text-xs tracking-widest hover:bg-white hover:text-black transition-all">
+                        <Link href="/#contact" className="inline-block border border-white px-8 py-4 uppercase font-bold text-xs tracking-widest hover:bg-white hover:text-black transition-all">
                             Contacter un conseiller
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </div>

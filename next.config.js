@@ -10,6 +10,18 @@ const nextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1600],
   },
 
+  async redirects() {
+    return [
+      {
+        // Ancien lien interne pointe sur /comparateur : on redirige en 308
+        // vers /compare pour eviter toute erreur 404 dans Google Search Console.
+        source: "/comparateur",
+        destination: "/compare",
+        permanent: true,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {

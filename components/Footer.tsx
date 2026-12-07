@@ -22,10 +22,11 @@ export default function Footer() {
               <div>
                 <h4 className="text-[11px] text-gray-500 uppercase tracking-widest font-semibold mb-6">Nos Offres</h4>
                 <ul className="space-y-4">
-                  <li><a href="/#offres" className="text-sm text-gray-400 hover:text-white transition-colors duration-200">Particuliers</a></li>
-                  <li><a href="/#offres" className="text-sm text-gray-400 hover:text-white transition-colors duration-200">Entreprises</a></li>
+                  <li><Link href="/services" className="text-sm text-gray-400 hover:text-white transition-colors duration-200 flex items-center gap-1 group">Nos Services <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
+                  <li><Link href="/compare" className="text-sm text-gray-400 hover:text-white transition-colors duration-200 flex items-center gap-1 group">Toutes les offres <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
                   <li><Link href="/simulation" className="text-sm text-gray-400 hover:text-white transition-colors duration-200 flex items-center gap-1 group">Comparateur <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
-                  <li><a href="https://itoju.lbassur.bj" target="_blank" rel="noopener noreferrer" className="text-sm text-gray-400 hover:text-white transition-colors duration-200 flex items-center gap-1 group">Itoju Santé <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></a></li>
+                  <li><Link href="/souscription" className="text-sm text-gray-400 hover:text-white transition-colors duration-200 flex items-center gap-1 group">Souscrire en ligne <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
+                  <li><a href="https://itoju.bj/" target="_blank" rel="noopener noreferrer" className="text-sm text-gray-400 hover:text-white transition-colors duration-200 flex items-center gap-1 group">Itoju Santé <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></a></li>
                 </ul>
               </div>
 
@@ -33,11 +34,11 @@ export default function Footer() {
               <div>
                 <h4 className="text-[11px] text-gray-500 uppercase tracking-widest font-semibold mb-6">Le Cabinet</h4>
                 <ul className="space-y-4">
-                  <li><a href="/#apropos" className="text-sm text-gray-400 hover:text-white transition-colors duration-200">Qui sommes-nous</a></li>
-                  <li><a href="/#methode" className="text-sm text-gray-400 hover:text-white transition-colors duration-200">Notre Méthode</a></li>
-                  <li><a href="/#actualites" className="text-sm text-gray-400 hover:text-white transition-colors duration-200">Actualités</a></li>
+                  <li><Link href="/a-propos" className="text-sm text-gray-400 hover:text-white transition-colors duration-200 flex items-center gap-1 group">Qui sommes-nous <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
+                  <li><Link href="/education" className="text-sm text-gray-400 hover:text-white transition-colors duration-200 flex items-center gap-1 group">Lexique &amp; Éducation <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
+                  <li><Link href="/actualites" className="text-sm text-gray-400 hover:text-white transition-colors duration-200 flex items-center gap-1 group">Actualités <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
                   <li><Link href="/carrieres" className="text-sm text-gray-400 hover:text-white transition-colors duration-200 flex items-center gap-1 group">Carrières <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
-                  <li><a href="/#contact" className="text-sm text-gray-400 hover:text-white transition-colors duration-200">Contact</a></li>
+                  <li><Link href="/#contact" className="text-sm text-gray-400 hover:text-white transition-colors duration-200">Contact</Link></li>
                 </ul>
               </div>
 
