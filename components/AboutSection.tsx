@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Users, Compass, Target, Award, ArrowLeft, ArrowRight } from "lucide-react";
 
@@ -149,10 +150,12 @@ export default function AboutSection() {
                                 className="min-w-[85vw] sm:min-w-[50vw] md:min-w-[350px] lg:min-w-[400px] snap-center h-[450px] sm:h-[500px] rounded-3xl overflow-hidden relative group cursor-pointer border border-white/10 bg-zinc-950 flex flex-col justify-between p-8"
                             >
                                 {/* Background Image */}
-                                <img 
-                                    src={item.image} 
-                                    alt={item.title} 
-                                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105 z-0 brightness-[0.4] group-hover:brightness-[0.3] grayscale group-hover:grayscale-0"
+                                <Image
+                                    src={item.image}
+                                    alt={item.title}
+                                    fill
+                                    sizes="(max-width: 640px) 85vw, (max-width: 768px) 50vw, 400px"
+                                    className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105 z-0 brightness-[0.4] group-hover:brightness-[0.3] grayscale group-hover:grayscale-0"
                                 />
                                 
                                 {/* Dark Gradient Overlay */}

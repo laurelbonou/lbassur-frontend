@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import Image from "next/image";
 import { Menu, X, UserRound } from "lucide-react";
 import { CONNEXION_CLIENT, ESPACE_CLIENT } from "@/lib/espaces";
 
@@ -33,10 +33,7 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6 }}
+      <nav
         className={`fixed w-full z-50 transition-all duration-300 ${
           isScrolled 
             ? "bg-black/95 backdrop-blur-md border-b border-white/10 py-4" 
@@ -44,14 +41,17 @@ export default function Navbar() {
         }`}
       >
         <div className="container mx-auto px-6 max-w-7xl flex items-center justify-between">
-          <a href="/" className="flex items-center gap-3">
-            <img 
-                src="/images/logo.jpg" 
-                alt="LBASSUR Logo" 
+          <Link href="/" className="flex items-center gap-3">
+            <Image
+                src="/images/logo.jpg"
+                alt="LBASSUR Logo"
+                width={40}
+                height={40}
+                priority
                 className="h-10 w-auto rounded-sm"
             />
             <span className="text-xl font-bold tracking-tight text-white">LBASSUR</span>
-          </a>
+          </Link>
 
           {/*
             Barre bureau. L'espacement est passé de gap-8 à gap-6 en ajoutant
@@ -105,14 +105,16 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Menu Toggle */}
-          <button 
+          <button
             className="lg:hidden text-white p-2"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Mobile Nav Overlay */}
       {isMobileMenuOpen && (

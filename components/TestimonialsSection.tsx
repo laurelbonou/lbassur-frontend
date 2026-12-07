@@ -66,7 +66,7 @@ export default function TestimonialsSection() {
               </div>
               
               <div className="pt-12 mt-12 border-t border-black/20 group-hover:border-white/20 transition-colors">
-                <h4 className="font-bold text-xs uppercase tracking-widest">{testimonial.author}</h4>
+                <h3 className="font-bold text-xs uppercase tracking-widest">{testimonial.author}</h3>
                 <p className="text-sm opacity-60 mt-1 italic">{testimonial.role}</p>
               </div>
             </motion.div>

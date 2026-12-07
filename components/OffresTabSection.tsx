@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, HeartPulse, Car, Home, Building2, Users2, BriefcaseBusiness, Anchor, GraduationCap, CheckCircle2 } from "lucide-react";
 
@@ -117,13 +118,13 @@ export default function OffresTabSection() {
                         
                         <button 
                             onClick={() => handleTabChange("particuliers")}
-                            className={`relative z-10 w-[140px] py-2.5 text-[13px] font-semibold transition-colors duration-300 ${activeTab === "particuliers" ? "text-black" : "text-gray-500"}`}
+                            className={`relative z-10 w-[140px] py-2.5 text-[13px] font-semibold transition-colors duration-300 ${activeTab === "particuliers" ? "text-black" : "text-gray-700"}`}
                         >
                             Particuliers
                         </button>
                         <button 
                             onClick={() => handleTabChange("entreprises")}
-                            className={`relative z-10 w-[150px] py-2.5 text-[13px] font-semibold transition-colors duration-300 ${activeTab === "entreprises" ? "text-black" : "text-gray-500"}`}
+                            className={`relative z-10 w-[150px] py-2.5 text-[13px] font-semibold transition-colors duration-300 ${activeTab === "entreprises" ? "text-black" : "text-gray-700"}`}
                         >
                             Entreprises
                         </button>
@@ -161,10 +162,12 @@ export default function OffresTabSection() {
                                                 className="absolute inset-0 z-0 bg-black"
                                             >
                                                 {/* Image with grayscale effect */}
-                                                <img 
-                                                    src={offre.image} 
-                                                    alt={offre.title} 
-                                                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 opacity-60 group-hover:opacity-90 transition-all duration-[2s] ease-out group-hover:scale-105"
+                                                <Image
+                                                    src={offre.image}
+                                                    alt={offre.title}
+                                                    fill
+                                                    sizes="(max-width: 1024px) 100vw, 50vw"
+                                                    className="object-cover grayscale group-hover:grayscale-0 opacity-60 group-hover:opacity-90 transition-all duration-[2s] ease-out group-hover:scale-105"
                                                 />
                                                 {/* Elegant Dark Gradient */}
                                                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent pointer-events-none" />

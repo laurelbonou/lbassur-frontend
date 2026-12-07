@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Linkedin, Twitter, Facebook } from "lucide-react";
 import { CONNEXION_CLIENT, espacePartenaires } from "@/lib/espaces";
 
@@ -20,7 +21,7 @@ export default function Footer() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-16">
               {/* Links: Services */}
               <div>
-                <h4 className="text-[11px] text-gray-500 uppercase tracking-widest font-semibold mb-6">Nos Offres</h4>
+                <h3 className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-6">Nos Offres</h3>
                 <ul className="space-y-4">
                   <li><Link href="/services" className="text-sm text-gray-400 hover:text-white transition-colors duration-200 flex items-center gap-1 group">Nos Services <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
                   <li><Link href="/compare" className="text-sm text-gray-400 hover:text-white transition-colors duration-200 flex items-center gap-1 group">Toutes les offres <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
@@ -32,7 +33,7 @@ export default function Footer() {
 
               {/* Links: Agence */}
               <div>
-                <h4 className="text-[11px] text-gray-500 uppercase tracking-widest font-semibold mb-6">Le Cabinet</h4>
+                <h3 className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-6">Le Cabinet</h3>
                 <ul className="space-y-4">
                   <li><Link href="/a-propos" className="text-sm text-gray-400 hover:text-white transition-colors duration-200 flex items-center gap-1 group">Qui sommes-nous <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
                   <li><Link href="/education" className="text-sm text-gray-400 hover:text-white transition-colors duration-200 flex items-center gap-1 group">Lexique &amp; Éducation <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
@@ -44,7 +45,7 @@ export default function Footer() {
 
               {/* Contact */}
               <div>
-                <h4 className="text-[11px] text-gray-500 uppercase tracking-widest font-semibold mb-6">Contact & Accès</h4>
+                <h3 className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-6">Contact &amp; Accès</h3>
                 <ul className="space-y-4">
                   <li className="text-sm text-gray-400 font-light leading-relaxed">
                       Cotonou, Bénin
@@ -54,7 +55,7 @@ export default function Footer() {
                 </ul>
 
                 <div className="mt-8 pt-6 border-t border-white/10">
-                  <h4 className="text-[11px] text-gray-500 uppercase tracking-widest font-semibold mb-6">Espaces</h4>
+                  <h3 className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-6">Espaces</h3>
                   <ul className="space-y-4">
                     <li>
                       <Link href={CONNEXION_CLIENT} className="text-sm text-gray-400 hover:text-white transition-colors duration-200 flex items-center gap-1 group">
@@ -76,24 +77,26 @@ export default function Footer() {
 
             {/* Bottom: Brand Info */}
             <div>
-              <a href="/" className="block mb-6">
-                 <img 
-                    src="/images/logo.jpg" 
-                    alt="LBASSUR Logo" 
+              <Link href="/" className="block mb-6">
+                 <Image
+                    src="/images/logo.jpg"
+                    alt="LBASSUR Logo"
+                    width={40}
+                    height={40}
                     className="h-10 w-auto rounded-sm brightness-90"
                  />
-              </a>
+              </Link>
               <p className="text-gray-400 text-sm font-light leading-relaxed mb-6 max-w-md">
                 Votre partenaire de confiance en courtage d'assurance au Bénin. Nous défendons vos intérêts avec indépendance et transparence.
               </p>
               <div className="flex gap-4">
-                <a href="#" className="w-8 h-8 rounded-md bg-white/5 border border-white/10 flex items-center justify-center hover:border-white/30 hover:text-white text-gray-400 transition-all duration-300">
+                <a href="#" aria-label="LinkedIn LBASSUR" className="w-8 h-8 rounded-md bg-white/5 border border-white/10 flex items-center justify-center hover:border-white/30 hover:text-white text-gray-400 transition-all duration-300">
                   <Linkedin size={14} />
                 </a>
-                <a href="#" className="w-8 h-8 rounded-md bg-white/5 border border-white/10 flex items-center justify-center hover:border-white/30 hover:text-white text-gray-400 transition-all duration-300">
+                <a href="#" aria-label="Twitter LBASSUR" className="w-8 h-8 rounded-md bg-white/5 border border-white/10 flex items-center justify-center hover:border-white/30 hover:text-white text-gray-400 transition-all duration-300">
                   <Twitter size={14} />
                 </a>
-                <a href="#" className="w-8 h-8 rounded-md bg-white/5 border border-white/10 flex items-center justify-center hover:border-white/30 hover:text-white text-gray-400 transition-all duration-300">
+                <a href="#" aria-label="Facebook LBASSUR" className="w-8 h-8 rounded-md bg-white/5 border border-white/10 flex items-center justify-center hover:border-white/30 hover:text-white text-gray-400 transition-all duration-300">
                   <Facebook size={14} />
                 </a>
               </div>
@@ -105,6 +108,7 @@ export default function Footer() {
           <div className="w-full h-[350px] lg:h-auto min-h-[350px] relative group border border-white/10">
               <iframe 
                   src="https://maps.google.com/maps?width=100%25&height=100%25&hl=fr&q=LBASSUR%20Assurance,%20Agblangandan,%20B%C3%A9nin&t=&z=15&ie=UTF8&iwloc=B&output=embed" 
+                  title="Localisation de LBASSUR à Cotonou sur Google Maps"
                   width="100%" 
                   height="100%" 
                   style={{ border: 0 }} 
@@ -117,7 +121,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-gray-500 font-light">
+          <p className="text-xs text-gray-400 font-light">
             © {new Date().getFullYear()} LBASSUR SARL. Tous droits réservés.
           </p>
           <div className="flex gap-6">
@@ -127,8 +131,8 @@ export default function Footer() {
               pouvait atteindre, et deux pages que Google ne voyait liées
               depuis nulle part.
             */}
-            <Link href="/mentions-legales" className="text-xs text-gray-500 hover:text-white transition-colors duration-200">Mentions Légales</Link>
-            <Link href="/politique-confidentialite" className="text-xs text-gray-500 hover:text-white transition-colors duration-200">Politique de Confidentialité</Link>
+            <Link href="/mentions-legales" className="text-xs text-gray-400 hover:text-white transition-colors duration-200">Mentions Légales</Link>
+            <Link href="/politique-confidentialite" className="text-xs text-gray-400 hover:text-white transition-colors duration-200">Politique de Confidentialité</Link>
           </div>
         </div>
         

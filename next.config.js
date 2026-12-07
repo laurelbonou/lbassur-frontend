@@ -8,6 +8,7 @@ const nextConfig = {
     // Largeurs générées pour l'attribut srcset. Calées sur les points de
     // rupture Tailwind du site, pour ne pas fabriquer de tailles inutiles.
     deviceSizes: [640, 750, 828, 1080, 1200, 1600],
+    minimumCacheTTL: 2592000,
   },
 
   async redirects() {

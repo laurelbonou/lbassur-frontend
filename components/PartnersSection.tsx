@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 const partners = [
@@ -68,9 +69,12 @@ export default function PartnersSection() {
               key={i}
               className="flex items-center justify-center w-40 h-24 shrink-0 group bg-white/5 rounded-xl p-4 hover:bg-white/10 transition-colors"
             >
-              <img
+              <Image
                 src={partner.logo}
                 alt={partner.name}
+                width={128}
+                height={64}
+                sizes="128px"
                 className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </div>
